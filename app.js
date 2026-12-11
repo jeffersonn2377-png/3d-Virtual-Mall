@@ -103,7 +103,7 @@ const DEFAULT_MALL = {
     }
   ]
 };
-const API = " ";
+const API = "";
 
 async function loadMallData() {
   try {
@@ -250,6 +250,7 @@ function build3DMall() {
       level.add(g);
 
       // Bright interior with clothing rails
+      box(g, 0xe8e8e6, 0, 6.35, -3.5, 14, 0.15, 7, lit(0x777777));
       box(g, 0xffffff, 0, 3.2, -7, 14, 6, 0.2, lit(0x666666));
       box(g, 0xd9cdbb, 0, 0.1, -3.5, 14, 0.2, 7);
       [-7, 7].forEach((x) => box(g, 0xf1f1ef, x, 3.2, -3.5, 0.15, 6, 7));
@@ -257,6 +258,19 @@ function build3DMall() {
         box(g, 0x888888, x, 2.7, -4.5, 3.6, 0.08, 0.08);
         for (let k = 0; k < 8; k++)
           box(g, [shop.color, "#374151", "#e5e7eb", "#a8a29e"][k % 4], x - 1.6 + k * 0.45, 1.9, -4.5, 0.25, 1.5, 0.9);
+      });
+
+      // Name board and product shelves on the back wall
+      const board = new THREE.Mesh(
+        new THREE.PlaneGeometry(6, 1.5),
+        new THREE.MeshBasicMaterial({ map: createSignTexture(shop.title, shop.color) })
+      );
+      board.position.set(0, 4.6, -6.85);
+      g.add(board);
+      [1.5, 2.7].forEach((y) => {
+        box(g, 0x8b6f4e, 0, y, -6.7, 9, 0.12, 0.5);
+        for (let k = 0; k < 9; k++)
+          box(g, [shop.color, "#374151", "#a8a29e"][k % 3], -4 + k, y + 0.36, -6.7, 0.5, 0.6, 0.35);
       });
 
       // Sign band, window frames, glass, quote card and sliding doors
@@ -297,7 +311,7 @@ function build3DMall() {
 function updateDoors() {
   doors.forEach((d) => {
     const near = d.floor === activeFloorIndex &&
-      Math.hypot(camera.position.x - d.x, camera.position.z - d.z) < 6.5;
+      Math.hypot(camera.position.x - d.x, camera.position.z - d.z) < 8.5;
     d.leaf.position.x += (d.side * (near ? 2.4 : 0.82) - d.leaf.position.x) * 0.08;
   });
 }
@@ -399,19 +413,27 @@ function toggleWalkMode() {
   goToFloor(activeFloorIndex);
 }
 
+// Where the walker is allowed to be: corridor, doorways and shop interiors
+function canStand(x, z) {
+  const side = Math.abs(x);
+  const fromDoor = Math.abs(Math.abs(z) - 9); // shops are centred at z = -9 and 9
+  if (side <= 6.4) return Math.abs(z) <= 20 && !(side < 2.2 && Math.abs(z) < 1.5);
+  if (side < 7.7) return fromDoor <= 1.2;
+  if (side > 13.3 || fromDoor > 6.4) return false;
+  return !(side > 10.7 && side < 12.3 && fromDoor > 2.3); // clothing rails
+}
+
 function moveWalker() {
-  const before = camera.position.clone();
   const down = (...keys) => keys.some((k) => keysPressed[k]);
   const forward = down("w", "arrowup") - down("s", "arrowdown");
   const side = down("d", "arrowright") - down("a", "arrowleft");
   const speed = 0.15;
 
-  camera.position.x += (-Math.sin(yaw) * forward + Math.cos(yaw) * side) * speed;
-  camera.position.z += (-Math.cos(yaw) * forward - Math.sin(yaw) * side) * speed;
-  // Stay inside the corridor
-  camera.position.x = Math.max(-6, Math.min(6, camera.position.x));
-  camera.position.z = Math.max(-20, Math.min(20, camera.position.z));
-  if (Math.abs(camera.position.x) < 2.2 && Math.abs(camera.position.z) < 1.5) camera.position.copy(before);
+  const dx = (-Math.sin(yaw) * forward + Math.cos(yaw) * side) * speed;
+  const dz = (-Math.cos(yaw) * forward - Math.sin(yaw) * side) * speed;
+  // Check each direction separately so you slide along walls
+  if (canStand(camera.position.x + dx, camera.position.z)) camera.position.x += dx;
+  if (canStand(camera.position.x, camera.position.z + dz)) camera.position.z += dz;
   camera.position.y = activeFloorIndex * FLOOR_HEIGHT + 2.8;
   camera.rotation.set(pitch, yaw, 0, "YXZ");
 }
@@ -421,6 +443,8 @@ function animate() {
   if (walkMode) moveWalker();
   else controls.update();
   updateDoors();
+  // Draw only the current floor to reduce lag
+  mallGroup.children.forEach((level, i) => (level.visible = i === activeFloorIndex));
   renderer.render(scene, camera);
 }
 
