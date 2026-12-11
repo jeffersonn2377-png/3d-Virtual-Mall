@@ -1,0 +1,273 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", -apple-system, sans-serif;
+}
+
+body {
+  background: #050811;
+  color: #f8fafc;
+  overflow: hidden;
+  width: 100vw;
+  height: 100vh;
+}
+
+.hidden {
+  display: none !important;
+}
+
+#mallCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 1;
+}
+
+.crosshair {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 24px;
+  color: rgba(56, 189, 248, 0.85);
+  z-index: 10;
+  pointer-events: none;
+}
+
+/* Top Floating HUD */
+.top-hud {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 94%;
+  max-width: 1200px;
+  z-index: 20;
+  background: rgba(15, 23, 42, 0.82);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 10px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+}
+
+.brand h1 {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.tag {
+  font-size: 10px;
+  background: linear-gradient(135deg, #0284c7, #6366f1);
+  padding: 3px 8px;
+  border-radius: 6px;
+  margin-left: 4px;
+}
+
+.floor-switcher {
+  display: flex;
+  background: rgba(30, 41, 59, 0.85);
+  padding: 4px;
+  border-radius: 10px;
+  gap: 4px;
+}
+
+.floor-btn {
+  padding: 7px 14px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: #94a3b8;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.floor-btn.active {
+  background: #38bdf8;
+  color: #090d16;
+}
+
+.mode-controls {
+  display: flex;
+  gap: 8px;
+}
+
+.walk-btn, .save-btn {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.walk-btn {
+  background: rgba(99, 102, 241, 0.25);
+  color: #a5b4fc;
+  border: 1px solid rgba(99, 102, 241, 0.4);
+}
+
+.walk-btn.active {
+  background: #10b981;
+  color: #042f2e;
+}
+
+.save-btn {
+  background: #0284c7;
+  color: white;
+}
+
+/* Left Floor Panel */
+.floor-panel {
+  position: fixed;
+  top: 82px;
+  left: 18px;
+  width: 280px;
+  z-index: 15;
+  background: rgba(15, 23, 42, 0.82);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 18px;
+}
+
+.floor-panel h3 {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: #38bdf8;
+}
+
+.floor-subtitle {
+  font-size: 12px;
+  color: #94a3b8;
+  margin: 4px 0 14px;
+}
+
+label {
+  display: block;
+  font-size: 12px;
+  color: #cbd5e1;
+  margin: 10px 0 5px;
+}
+
+input[type="text"] {
+  width: 100%;
+  padding: 9px 11px;
+  background: rgba(9, 13, 22, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  color: white;
+  font-size: 13px;
+}
+
+input[type="color"] {
+  width: 100%;
+  height: 34px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.controls-guide {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 12px;
+  color: #94a3b8;
+  line-height: 1.5;
+}
+
+.controls-guide p {
+  margin-bottom: 6px;
+}
+
+/* Right Shop Editor Drawer */
+.shop-drawer {
+  position: fixed;
+  top: 82px;
+  right: 18px;
+  width: 310px;
+  z-index: 25;
+  background: rgba(15, 23, 42, 0.92);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.65);
+}
+
+.drawer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+.shop-id-badge {
+  background: #38bdf8;
+  color: #090d16;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+.drawer-header h3 {
+  font-size: 17px;
+  margin-top: 4px;
+}
+
+.close-btn {
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  color: white;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.apply-btn {
+  width: 100%;
+  padding: 11px;
+  margin-top: 14px;
+  background: linear-gradient(135deg, #0284c7, #6366f1);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #0f172a;
+  color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  padding: 10px 20px;
+  border-radius: 30px;
+  font-size: 13px;
+  z-index: 999;
+}
+
+@media (max-width: 768px) {
+  .floor-panel {
+    display: none;
+  }
+  .shop-drawer {
+    width: 92%;
+    right: 4%;
+  }
+}

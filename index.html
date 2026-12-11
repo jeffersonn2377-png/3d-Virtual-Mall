@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NexusMall 3D — Customizable Virtual Shopping Mall</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+</head>
+<body>
+  <!-- FULLSCREEN 3D MALL VIEWPORT -->
+  <div id="mallCanvas"></div>
+
+  <!-- CENTER AIMING RETICLE (FOR WALK MODE) -->
+  <div id="crosshair" class="crosshair hidden">+</div>
+
+  <!-- TOP FLOATING NAVIGATION BAR -->
+  <header class="top-hud">
+    <div class="brand">
+      <h1>NexusMall <span class="tag">3D STUDIO</span></h1>
+    </div>
+
+    <!-- FLOOR ELEVATOR SELECTOR -->
+    <div class="floor-switcher">
+      <button class="floor-btn active" data-floor="0" onclick="goToFloor(0)">G Floor</button>
+      <button class="floor-btn" data-floor="1" onclick="goToFloor(1)">1st Floor</button>
+      <button class="floor-btn" data-floor="2" onclick="goToFloor(2)">2nd Floor</button>
+    </div>
+
+    <!-- MODE & FLOOR CUSTOMIZER -->
+    <div class="mode-controls">
+      <button id="walkToggleBtn" class="walk-btn" onclick="toggleWalkMode()">🚶 Walk Corridors (WASD)</button>
+      <button class="save-btn" onclick="saveMallToServer()">💾 Save Mall</button>
+    </div>
+  </header>
+
+  <!-- LEFT FLOATING FLOOR CUSTOMIZER PANEL -->
+  <aside class="floor-panel">
+    <h3>Floor Settings</h3>
+    <p id="currentFloorLabel" class="floor-subtitle">Ground Floor — Tech & Lifestyle</p>
+
+    <label>Floor Title / Theme Name</label>
+    <input type="text" id="floorNameInput" oninput="updateFloorSettings()" />
+
+    <label>Corridor Tile Color</label>
+    <input type="color" id="floorColorInput" value="#1e293b" oninput="updateFloorSettings()" />
+
+    <div class="controls-guide">
+      <p><strong>💡 How to Customize Shops:</strong></p>
+      <p>• <strong>Click any Shop Glass Panel</strong> in the 3D corridor to edit its Title & Display Items.</p>
+      <p>• Use <strong>W A S D</strong> or <strong>Arrow Keys</strong> to walk along the corridors.</p>
+      <p>• In Walk mode, drag the mouse to look 360°.</p>
+    </div>
+  </aside>
+
+  <!-- RIGHT SLIDE-IN SHOP GLASS CUSTOMIZER DRAWER -->
+  <aside id="shopEditorDrawer" class="shop-drawer hidden">
+    <div class="drawer-header">
+      <div>
+        <span class="shop-id-badge" id="editShopId">G-1</span>
+        <h3>Customize Storefront</h3>
+      </div>
+      <button class="close-btn" onclick="closeShopEditor()">✕</button>
+    </div>
+
+    <label>Shop Signboard Title</label>
+    <input type="text" id="editShopTitle" placeholder="Enter Shop Name" />
+
+    <label>Neon Accent / Glass Frame Color</label>
+    <input type="color" id="editShopColor" value="#38bdf8" />
+
+    <label>Glass Panel Showcase Items (3 Display Slots)</label>
+    <input type="text" id="editItem1" placeholder="Item or Quote 1" />
+    <input type="text" id="editItem2" placeholder="Item or Quote 2" />
+    <input type="text" id="editItem3" placeholder="Item or Quote 3" />
+
+    <button class="apply-btn" onclick="applyShopChanges()">✨ Update 3D Storefront</button>
+  </aside>
+
+  <script src="app.js"></script>
+</body>
+</html>
